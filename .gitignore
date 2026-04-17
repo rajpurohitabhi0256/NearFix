@@ -1,3 +1,9 @@
+node_modules/ 
+build/ 
+dist/ 
+.env 
+>>>>>>> ff05899cd88b387766fdff6e24bcd06b91b194b6
+=======
 # Node.js
 node_modules/
 npm-debug.log*
@@ -27,3 +33,9 @@ logs/
 # OS
 Thumbs.db
 Desktop.ini
+=======
+node_modules/ 
+build/ 
+dist/ 
+.env 
+>>>>>>> ff05899cd88b387766fdff6e24bcd06b91b194b6
