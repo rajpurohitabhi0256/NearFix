@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – NEAR FIX</title>
+  <meta name="description" content="Sign in to NEAR FIX to book professional home services." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ── Login Page Specific Styles ── */
+    .login-page-wrapper {
+      min-height: 100vh;
+      background: var(--dark-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 20px 40px;
+    }
+
+    /* Animated background grid */
+    .login-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0%   { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+
+    /* Glowing orbs */
+    .login-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    .login-orb-1 {
+      width: 420px; height: 420px;
+      background: var(--gold);
+      top: -120px; left: -100px;
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+    .login-orb-2 {
+      width: 300px; height: 300px;
+      background: #1a3a7c;
+      bottom: -80px; right: -80px;
+      animation: orbFloat 11s ease-in-out infinite reverse;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0); }
+      50%       { transform: translate(20px, 30px); }
+    }
+
+    /* Card */
+    .login-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(15, 32, 68, 0.7);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 24px;
+      padding: 50px 44px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+      animation: cardAppear 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    @keyframes cardAppear {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-logo {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .login-logo a {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .login-logo span { color: var(--gold); }
+
+    .login-logo .logo-icon {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+      box-shadow: 0 8px 24px rgba(201,168,76,0.35);
+    }
+
+    .login-logo .logo-icon i {
+      font-size: 1.6rem;
+      color: var(--dark-blue);
+    }
+
+    .login-heading {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .login-heading h1 {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .login-heading p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+
+    /* Divider */
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 28px 0;
+    }
+
+    .login-divider::before,
+    .login-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .login-divider span {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+      white-space: nowrap;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Google Button */
+    .google-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      padding: 16px 24px;
+      background: var(--white);
+      border: none;
+      border-radius: 14px;
+      font-family: var(--font-body);
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: #1a1a2e;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .google-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.12), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .google-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201,168,76,0.25), 0 4px 16px rgba(0,0,0,0.3);
+    }
+
+    .google-btn:hover::before { opacity: 1; }
+    .google-btn:active { transform: translateY(0); }
+
+    .google-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .google-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Loading spinner inside button */
+    .btn-spinner {
+      display: none;
+      width: 20px; height: 20px;
+      border: 2.5px solid rgba(26,26,46,0.3);
+      border-top-color: var(--gold-dark);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .google-btn.loading .btn-spinner { display: block; }
+    .google-btn.loading .google-icon { display: none; }
+    .google-btn.loading .btn-text { opacity: 0.6; }
+
+    /* Error Alert */
+    .login-error {
+      display: none;
+      background: rgba(220, 38, 38, 0.12);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 16px;
+      font-size: 0.84rem;
+      color: #fca5a5;
+      text-align: center;
+    }
+
+    .login-error.show { display: flex; align-items: center; gap: 8px; }
+    .login-error i { flex-shrink: 0; }
+
+    /* Success state */
+    .login-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .login-success.show { display: flex; }
+    .login-success-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      color: var(--dark-blue);
+      animation: successPop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    @keyframes successPop {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+
+    .login-success p {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.88rem;
+    }
+    .login-success strong { color: var(--gold); }
+
+    /* Footer note */
+    .login-footer-note {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+      line-height: 1.7;
+    }
+
+    .login-footer-note a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-decoration-color: rgba(201,168,76,0.4);
+    }
+
+    .login-footer-note a:hover { color: var(--gold-light); }
+
+    /* Trust badges */
+    .login-trust {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .trust-badge i { color: var(--gold); font-size: 0.75rem; }
+
+    /* Signed-in state changes to nav */
+    .nav-user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-user-photo {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+    }
+
+    .nav-user-name {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+    }
+
+    .nav-signout-btn {
+      background: transparent;
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: var(--transition);
+    }
+
+    .nav-signout-btn:hover {
+      background: rgba(201,168,76,0.1);
+      border-color: var(--gold);
+    }
+
+    @media (max-width: 520px) {
+      .login-card { padding: 36px 24px; }
+      .login-heading h1 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">NEAR<span>FIX</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="book.html" class="nav-cta">Book Now</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="book.html">Book Now</a>
+  </div>
+  <div class="overlay"></div>
+
+  <!-- ===== LOGIN SECTION ===== -->
+  <div class="login-page-wrapper">
+    <div class="login-bg-grid"></div>
+    <div class="login-orb login-orb-1"></div>
+    <div class="login-orb login-orb-2"></div>
+
+    <div class="login-card">
+
+      <!-- Logo -->
+      <div class="login-logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-wrench"></i>
+        </div>
+        <a href="index.html">NEAR<span>FIX</span></a>
+      </div>
+
+      <!-- Heading -->
+      <div class="login-heading">
+        <h1>Welcome Back</h1>
+        <p>Sign in to book home services, track your appointments, and manage your account.</p>
+      </div>
+
+      <!-- Divider -->
+      <div class="login-divider"><span>Continue with</span></div>
+
+      <!-- Main sign-in content -->
+      <div id="loginContent">
+        <!-- Google Sign In Button -->
+        <button class="google-btn" id="googleSignInBtn" onclick="signInWithGoogle()">
+          <div class="btn-spinner"></div>
+          <svg class="google-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          <span class="btn-text">Continue with Google</span>
+        </button>
+
+        <!-- Error Alert -->
+        <div class="login-error" id="loginError">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span id="loginErrorMsg">Something went wrong. Please try again.</span>
+        </div>
+      </div>
+
+      <!-- Success State (shown after login) -->
+      <div class="login-success" id="loginSuccess">
+        <div class="login-success-icon">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3 style="color:var(--white);font-family:var(--font-heading);font-weight:700;">Signed In!</h3>
+        <p>Welcome, <strong id="successUserName">User</strong>! Redirecting you to booking...</p>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="login-trust">
+        <div class="trust-badge"><i class="fa-solid fa-lock"></i> Secure Login</div>
+        <div class="trust-badge"><i class="fa-solid fa-shield-halved"></i> Privacy Protected</div>
+        <div class="trust-badge"><i class="fa-brands fa-google"></i> Google Verified</div>
+      </div>
+
+      <!-- Footer note -->
+      <p class="login-footer-note">
+        By continuing, you agree to our
+        <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.<br/>
+        We never post without your permission.
+      </p>
+
+    </div>
+  </div>
+
+  <!-- ===== FIREBASE SDK ===== -->
+  <script type="module">
+    import { auth, googleProvider, db } from './firebase-config.js';
+    import {
+      signInWithPopup,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      doc, setDoc, getDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ── Make signInWithGoogle accessible globally ──
+    window.signInWithGoogle = async function () {
+      const btn = document.getElementById('googleSignInBtn');
+      const errorDiv = document.getElementById('loginError');
+      const errorMsg = document.getElementById('loginErrorMsg');
+
+      // Reset error
+      errorDiv.classList.remove('show');
+      btn.classList.add('loading');
+      btn.disabled = true;
+
+      try {
+        const result = await signInWithPopup(auth, googleProvider);
+        const user = result.user;
+
+        // Save user profile to Firestore (upsert - only if not exists)
+        const userRef = doc(db, 'users', user.uid);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+          await setDoc(userRef, {
+            uid: user.uid,
+            displayName: user.displayName || '',
+            email: user.email || '',
+            photoURL: user.photoURL || '',
+            provider: 'google',
+            createdAt: serverTimestamp(),
+            lastLogin: serverTimestamp()
+          });
+        } else {
+          // Update last login timestamp
+          await setDoc(userRef, { lastLogin: serverTimestamp() }, { merge: true });
+        }
+
+        // Show success state
+        document.getElementById('successUserName').textContent = user.displayName || user.email;
+        document.getElementById('loginContent').style.display = 'none';
+        document.getElementById('loginSuccess').classList.add('show');
+
+        // Redirect to booking page after 1.8s
+        setTimeout(() => {
+          window.location.href = 'book.html';
+        }, 1800);
+
+      } catch (err) {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+
+        // Handle specific Firebase errors
+        let message = 'Sign-in failed. Please try again.';
+        if (err.code === 'auth/popup-closed-by-user') {
+          message = 'Sign-in cancelled. Please try again when ready.';
+        } else if (err.code === 'auth/network-request-failed') {
+          message = 'Network error. Please check your connection.';
+        } else if (err.code === 'auth/popup-blocked') {
+          message = 'Popup was blocked. Please allow popups for this site.';
+        } else if (err.code === 'auth/cancelled-popup-request') {
+          message = 'Another sign-in is in progress. Please wait.';
+        }
+
+        errorMsg.textContent = message;
+        errorDiv.classList.add('show');
+        console.error('Firebase auth error:', err);
+      }
+    };
+
+    // ── Check if user is already logged in ──
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // Already signed in → go directly to book page
+        window.location.href = 'book.html';
+      }
+    });
+
+    // ── Sign Out (used on other pages) ──
+    window.signOutUser = async function () {
+      await signOut(auth);
+      window.location.href = 'login.html';
+    };
+  </script>
+
+  <!-- Main script for nav/hamburger -->
+  <script src="script.js"></script>
+</body>
+</html>
